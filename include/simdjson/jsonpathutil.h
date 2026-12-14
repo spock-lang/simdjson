@@ -120,6 +120,9 @@ inline std::string json_path_to_pointer_conversion(std::string_view json_path) {
       if (i == json_path.length() || json_path[i] != ']') {
           return "-1"; // Using sentinel value that will be handled as an error by the caller.
       }
+      if (i + 1 < json_path.length() && json_path[i + 1] != '.' && json_path[i + 1] != '[') {
+          return "-1";
+      }
     } else {
       if (json_path[i] == '~') {
           result += "~0";
