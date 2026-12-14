@@ -406,14 +406,14 @@ inline bool is_pointer_well_formed(std::string_view json_pointer) noexcept {
     return false;
   }
   size_t escape = json_pointer.find('~');
-  if (escape == std::string_view::npos) {
-    return true;
-  }
-  if (escape == json_pointer.size() - 1) {
-    return false;
-  }
-  if (json_pointer[escape + 1] != '0' && json_pointer[escape + 1] != '1') {
-    return false;
+  while (escape != std::string_view::npos) {
+    if (escape == json_pointer.size() - 1) {
+      return false;
+    }
+    if (json_pointer[escape + 1] != '0' && json_pointer[escape + 1] != '1') {
+      return false;
+    }
+    escape = json_pointer.find('~', escape + 2);
   }
   return true;
 }
